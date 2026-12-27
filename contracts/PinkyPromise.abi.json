@@ -1,0 +1,609 @@
+[
+ {
+  "inputs": [],
+  "name": "AlreadyFinished",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "AlreadyLinked",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "DateHasPassed",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "DateTooFar",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "InviteNeeded",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "NeedsSomebodyElse",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "NotFound",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "NotLinkedYet",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "NotYours",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "NothingWritten",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "PickADate",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "ReplyWouldBePublic",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "TooEarly",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "TooLong",
+  "type": "error"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "who",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "enum PinkyPromise.Outcome",
+    "name": "outcome",
+    "type": "uint8"
+   }
+  ],
+  "name": "Answered",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "newDue",
+    "type": "uint64"
+   }
+  ],
+  "name": "DateMoved",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "enum PinkyPromise.Outcome",
+    "name": "result",
+    "type": "uint8"
+   }
+  ],
+  "name": "Finished",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "to",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "string",
+    "name": "replyLine",
+    "type": "string"
+   }
+  ],
+  "name": "Linked",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "who",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "newDue",
+    "type": "uint64"
+   }
+  ],
+  "name": "MoveProposed",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "from",
+    "type": "address"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "to",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "due",
+    "type": "uint64"
+   }
+  ],
+  "name": "Offered",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "name": "Withdrawn",
+  "type": "event"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_AHEAD",
+  "outputs": [
+   {
+    "internalType": "uint64",
+    "name": "",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_REPLY_BYTES",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_TEXT_BYTES",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "internalType": "enum PinkyPromise.Outcome",
+    "name": "o",
+    "type": "uint8"
+   }
+  ],
+  "name": "answer",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "name": "get",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "from",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "internalType": "string",
+      "name": "text",
+      "type": "string"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "textHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "string",
+      "name": "replyLine",
+      "type": "string"
+     },
+     {
+      "internalType": "uint8",
+      "name": "tile",
+      "type": "uint8"
+     },
+     {
+      "internalType": "uint64",
+      "name": "due",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "linkedAt",
+      "type": "uint64"
+     },
+     {
+      "internalType": "enum PinkyPromise.Outcome",
+      "name": "a",
+      "type": "uint8"
+     },
+     {
+      "internalType": "enum PinkyPromise.Outcome",
+      "name": "b",
+      "type": "uint8"
+     },
+     {
+      "internalType": "enum PinkyPromise.Outcome",
+      "name": "result",
+      "type": "uint8"
+     },
+     {
+      "internalType": "address",
+      "name": "invite",
+      "type": "address"
+     },
+     {
+      "internalType": "uint64",
+      "name": "proposedDue",
+      "type": "uint64"
+     },
+     {
+      "internalType": "address",
+      "name": "proposedBy",
+      "type": "address"
+     }
+    ],
+    "internalType": "struct PinkyPromise.Promise",
+    "name": "",
+    "type": "tuple"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "friend",
+    "type": "address"
+   }
+  ],
+  "name": "inviteDigest",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "keptTotal",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "internalType": "string",
+    "name": "replyLine",
+    "type": "string"
+   }
+  ],
+  "name": "link",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "internalType": "string",
+    "name": "replyLine",
+    "type": "string"
+   },
+   {
+    "internalType": "bytes",
+    "name": "sig",
+    "type": "bytes"
+   }
+  ],
+  "name": "linkWithInvite",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "linkedTotal",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint64",
+    "name": "newDue",
+    "type": "uint64"
+   }
+  ],
+  "name": "move",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "to",
+    "type": "address"
+   },
+   {
+    "internalType": "string",
+    "name": "text",
+    "type": "string"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "textHash",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "uint8",
+    "name": "tile",
+    "type": "uint8"
+   },
+   {
+    "internalType": "uint64",
+    "name": "due",
+    "type": "uint64"
+   }
+  ],
+  "name": "offer",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "string",
+    "name": "text",
+    "type": "string"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "textHash",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "uint8",
+    "name": "tile",
+    "type": "uint8"
+   },
+   {
+    "internalType": "uint64",
+    "name": "due",
+    "type": "uint64"
+   },
+   {
+    "internalType": "address",
+    "name": "invite",
+    "type": "address"
+   }
+  ],
+  "name": "offerWithInvite",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "who",
+    "type": "address"
+   }
+  ],
+  "name": "promisesOf",
+  "outputs": [
+   {
+    "internalType": "uint256[]",
+    "name": "",
+    "type": "uint256[]"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "total",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "id",
+    "type": "uint256"
+   }
+  ],
+  "name": "withdraw",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ }
+]

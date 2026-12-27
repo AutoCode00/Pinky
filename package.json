@@ -1,0 +1,31 @@
+{
+  "name": "pinky",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "compile": "node scripts/compile.mjs",
+    "chain": "hardhat node --config scripts/hardhat.config.cjs",
+    "test": "node --test test/*.test.mjs",
+    "e2e": "node test/e2e.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "ethers": "^6.18.0",
+    "gsap": "^3.15.1",
+    "html-to-image": "^2.3.7",
+    "ics": "^3.14.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "hardhat": "^2.30.0",
+    "solc": "^0.8.24",
+    "vite": "^8.4.6"
+  }
+}
